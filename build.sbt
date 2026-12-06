@@ -3,7 +3,7 @@ import org.scalajs.linker.interface.ModuleKind
 ThisBuild / scalaVersion := "3.6.4"
 ThisBuild / organization := "drillbanken"
 
-val laminarV = "17.2.0"
+val laminarV = "17.2.1"
 val munitV = "1.3.6"
 val munitScalacheckV = "1.0.0"
 
@@ -38,7 +38,7 @@ lazy val engine = project
   .dependsOn(domain)
   .settings(
     name := "drillbanken-engine",
-    libraryDependencies += "org.scala-js" %%% "scalajs-dom" % "2.8.0"
+    libraryDependencies += "org.scala-js" %%% "scalajs-dom" % "2.8.1"
   )
 
 // The single Scala.js application Vite bundles. ESModule output for vite-plugin-scalajs.
