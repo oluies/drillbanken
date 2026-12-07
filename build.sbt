@@ -5,7 +5,7 @@ ThisBuild / organization := "drillbanken"
 
 val laminarV = "17.2.1"
 val munitV = "1.3.6"
-val munitScalacheckV = "1.0.0"
+val munitScalacheckV = "1.3.1"
 
 // Pure, framework-free pedagogy core (Principle III). No Laminar/DOM imports.
 lazy val domain = project
