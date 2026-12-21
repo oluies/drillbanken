@@ -41,8 +41,8 @@
     },
     {
       "description": [
-        "Renovate's built-in sbt manager cannot resolve these two. %%% is sbt's",
-        "Scala.js cross-version operator, so the published artifact carries BOTH",
+        "Renovate's built-in sbt manager cannot resolve these two. In sbt 2, %%",
+        "follows the project's platform, so the published artifact carries BOTH",
         "the Scala.js platform suffix and the Scala binary suffix -- _sjs1_3 --",
         "but the sbt manager only appends _3 and then 404s:",
         "",
@@ -56,7 +56,7 @@
         "retrying the name that cannot exist; the customManagers below track the",
         "real artifacts instead.",
         "",
-        "Only these two need it. munit, munit-scalacheck and upickle also use %%%",
+        "Only these two need it. munit, munit-scalacheck and upickle are Scala.js too",
         "but publish a JVM artifact as well, so _3 resolves for them and they are",
         "left on the built-in manager."
       ],
@@ -77,12 +77,12 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "scalajs-dom in build.sbt (%%% -> _sjs1_3; scalaVersion is 3.6.4)",
+      "description": "scalajs-dom in build.sbt (%% -> _sjs1_3 on the Scala.js platform)",
       "managerFilePatterns": [
         "/^build\\.sbt$/"
       ],
       "matchStrings": [
-        "\"org\\.scala-js\"\\s*%%%\\s*\"scalajs-dom\"\\s*%\\s*\"(?<currentValue>[^\"]+)\""
+        "\"org\\.scala-js\"\\s*%%\\s*\"scalajs-dom\"\\s*%\\s*\"(?<currentValue>[^\"]+)\""
       ],
       "depNameTemplate": "org.scala-js:scalajs-dom_sjs1_3",
       "datasourceTemplate": "maven"
