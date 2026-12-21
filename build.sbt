@@ -1,6 +1,6 @@
 import org.scalajs.linker.interface.ModuleKind
 
-ThisBuild / scalaVersion := "3.6.4"
+ThisBuild / scalaVersion := "3.10.1"
 ThisBuild / organization := "drillbanken"
 
 val laminarV = "17.2.1"
