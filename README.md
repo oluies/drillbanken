@@ -30,7 +30,7 @@ feedback), and the whole thing is a static site deployed to GitHub Pages. No bac
 ```bash
 npm install          # deps (Vite 7, DuckDB-WASM, CodeMirror)
 npm run dev          # dev server (vite-plugin-scalajs drives the sbt link)
-sbt domain/test content/test app/test   # unit tests (Scala.js on node)
+sbt "domain/testFull; content/testFull; app/testFull"   # unit tests (Scala.js on node)
 npm run build        # static dist/
 ```
 

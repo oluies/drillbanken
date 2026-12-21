@@ -14,8 +14,8 @@ lazy val domain = project
   .settings(
     name := "drillbanken-domain",
     libraryDependencies ++= Seq(
-      "org.scalameta" %%% "munit" % munitV % Test,
-      "org.scalameta" %%% "munit-scalacheck" % munitScalacheckV % Test
+      "org.scalameta" %% "munit" % munitV % Test,
+      "org.scalameta" %% "munit-scalacheck" % munitScalacheckV % Test
     )
   )
 
@@ -26,7 +26,7 @@ lazy val content = project
   .dependsOn(domain)
   .settings(
     name := "drillbanken-content",
-    libraryDependencies += "org.scalameta" %%% "munit" % munitV % Test
+    libraryDependencies += "org.scalameta" %% "munit" % munitV % Test
   )
 
 // DuckDB-WASM service core (Laminar-free) behind the narrow EngineService (T010-T012).
@@ -38,7 +38,7 @@ lazy val engine = project
   .dependsOn(domain)
   .settings(
     name := "drillbanken-engine",
-    libraryDependencies += "org.scala-js" %%% "scalajs-dom" % "2.8.1"
+    libraryDependencies += "org.scala-js" %% "scalajs-dom" % "2.8.1"
   )
 
 // The single Scala.js application Vite bundles. ESModule output for vite-plugin-scalajs.
@@ -52,9 +52,9 @@ lazy val app = project
     scalaJSUseMainModuleInitializer := true,
     scalaJSLinkerConfig ~= (_.withModuleKind(ModuleKind.ESModule)),
     libraryDependencies ++= Seq(
-      "com.raquo" %%% "laminar" % laminarV,
-      "com.lihaoyi" %%% "upickle" % "4.4.3",
-      "org.scalameta" %%% "munit" % munitV % Test
+      "com.raquo" %% "laminar" % laminarV,
+      "com.lihaoyi" %% "upickle" % "4.4.3",
+      "org.scalameta" %% "munit" % munitV % Test
     )
   )
 

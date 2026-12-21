@@ -47,7 +47,9 @@ jobs:
 
       - run: npm ci
       # Domain/content/app unit tests (Scala.js on node) as a gate.
-      - run: sbt -batch domain/test content/test app/test
+      # sbt 2 joins its arguments into one command, hence the quoting, and its `test`
+      # skips suites it thinks are unaffected; testFull always runs them all.
+      - run: sbt -batch "domain/testFull; content/testFull; app/testFull"
       # vite build invokes sbt (via @scala-js/vite-plugin-scalajs) → static dist/.
       - run: npm run build
 
